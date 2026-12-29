@@ -280,7 +280,7 @@ const COPY = {
       compression: 'On-device compression',
       latency: 'Latency',
       latencyTotal: 'Total',
-      latencyTriage: 'Triage',
+      latency🔍 Triage: 'Triage',
       latencyTools: 'Tools',
       latencyAudit: 'Audit',
       tokens: 'Token usage',
@@ -539,7 +539,7 @@ const COPY = {
       compression: 'ડિવાઇસ પર કમ્પ્રેશન',
       latency: 'લેટન્સી',
       latencyTotal: 'કુલ',
-      latencyTriage: 'ટ્રાયેજ',
+      latency🔍 Triage: 'ટ્રાયેજ',
       latencyTools: 'ટૂલ્સ',
       latencyAudit: 'ઓડિટ',
       tokens: 'ટોકન વપરાશ',
@@ -798,7 +798,7 @@ const COPY = {
       compression: 'डिवाइस पर कम्प्रेशन',
       latency: 'लेटेंसी',
       latencyTotal: 'कुल',
-      latencyTriage: 'ट्रायाज',
+      latency🔍 Triage: 'ट्रायाज',
       latencyTools: 'टूल्स',
       latencyAudit: 'ऑडिट',
       tokens: 'टोकन खपत',
@@ -1850,7 +1850,7 @@ export default function App() {
                       </p>
                       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3">
                         <div>
-                          <span className="font-mono text-[10px] text-cream/60">Triage:</span>
+                          <span className="font-mono text-[10px] text-cream/60">🔍 Triage:</span>
                           <span className="font-mono font-bold text-crimson">{triageLatencyMs / 1000}s</span>
                         </div>
                         <div>
@@ -1866,7 +1866,7 @@ export default function App() {
                         <div>
                           <span className="font-mono text-[10px] text-cream/60">Models:</span>
                           <span className="font-mono font-bold uppercase text-ink/70 sm:text-sm">
-                            Triage: {triageModel}, Audit: {auditModel}
+                            🔍 Triage: {triageModel}, Audit: {auditModel}
                           </span>
                         </div>
                       </div>
