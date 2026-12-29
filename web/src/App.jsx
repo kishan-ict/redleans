@@ -825,7 +825,7 @@ function LanguageSwitch({ language, onChange, ariaLabel, compact = false }) {
     <div
       role="group"
       aria-label={ariaLabel}
-      className={`inline-flex shrink-0 overflow-hidden rounded-xl border-2 border-ink bg-cream ${compact ? '' : 'w-full'}`}
+      className={`inline-flex shrink-0 overflow-hidden rounded-xl border-2 border-ink border-solid bg-cream ${compact ? '' : 'w-full'}`}
     >
       {LANGUAGES.map((item, index) => {
         const active = item.id === language;
@@ -855,13 +855,13 @@ function Hero({ copy }) {
     <section className="relative pt-7 sm:pt-11 lg:pt-14">
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
         <div className="min-w-0">
-          <p className="inline-flex max-w-full items-center gap-2 rounded-full border-2 border-ink bg-cobalt px-3 py-1.5 font-mono text-[9.5px] font-bold uppercase tracking-[0.11em] text-cream shadow-hard-sm sm:text-[10px]">
+          <p className="inline-flex max-w-full items-center gap-2 rounded-full border-2 border-ink border-solid bg-cobalt px-3 py-1.5 font-mono text-[9.5px] font-bold uppercase tracking-[0.11em] text-cream shadow-hard-sm sm:text-[10px]">
             <Sparkles size={13} className="shrink-0" aria-hidden="true" />
             <span className="min-w-0">{hero.kicker}</span>
           </p>
           <h1 className="mt-5 break-words font-display text-[40px] font-bold leading-[0.98] tracking-[-0.045em] min-[390px]:text-[46px] sm:text-6xl lg:text-7xl">
             <span className="block">{hero.titleTop}</span>
-            <span className="mt-2 inline-block max-w-full -rotate-1 rounded-xl border-2 border-ink bg-highlighter px-2.5 pb-1 shadow-hard sm:mt-3 sm:px-4">
+            <span className="mt-2 inline-block max-w-full -rotate-1 rounded-xl border-2 border-ink border-solid bg-highlighter px-2.5 pb-1 shadow-hard sm:mt-3 sm:px-4">
               {hero.titleHighlight}
             </span>
             <span className="mt-2 block">{hero.titleBottom}</span>
@@ -871,7 +871,7 @@ function Hero({ copy }) {
             {hero.chips.map((chip) => (
               <li
                 key={chip}
-                className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-cream px-2.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wide shadow-hard-sm"
+                className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink border-solid bg-cream px-2.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wide shadow-hard-sm"
               >
                 <Check size={12} strokeWidth={3.5} aria-hidden="true" />
                 {chip}
@@ -887,7 +887,7 @@ function Hero({ copy }) {
                 {hero.stampTop}
               </span>
               <span className="font-display text-[38px] font-bold leading-none tracking-[-0.04em]">GEMMA 4</span>
-              <span className="rounded-md border-2 border-ink bg-crimson px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-ink">
+              <span className="rounded-md border-2 border-ink border-solid bg-crimson px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-ink">
                 {hero.stampBottom}
               </span>
               <span className="mt-1 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-ink/55">
@@ -942,7 +942,7 @@ function UploadStage({ copy, language, fileError, onFile, onSample, sampleLoadin
         <div className="brutal-card min-w-0 p-4 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.16em] text-ink/55">{upload.kicker}</p>
-            <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-mint px-2.5 py-1 font-mono text-[9.5px] font-bold uppercase tracking-wide">
+            <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink border-solid bg-mint px-2.5 py-1 font-mono text-[9.5px] font-bold uppercase tracking-wide">
               <ShieldCheck size={13} aria-hidden="true" />
               {upload.privateTag}
             </span>
@@ -958,7 +958,7 @@ function UploadStage({ copy, language, fileError, onFile, onSample, sampleLoadin
             }`}
           >
             <span
-              className={`grid h-16 w-16 place-items-center rounded-2xl border-2 border-ink shadow-hard-sm transition-transform ${
+              className={`grid h-16 w-16 place-items-center rounded-2xl border-2 border-ink border-solid shadow-hard-sm transition-transform ${
                 dragActive ? 'rotate-6 bg-crimson' : 'bg-highlighter'
               }`}
               aria-hidden="true"
@@ -1015,7 +1015,7 @@ function UploadStage({ copy, language, fileError, onFile, onSample, sampleLoadin
           {fileError && (
             <div
               role="alert"
-              className="mt-3.5 flex items-start gap-2.5 rounded-xl border-2 border-ink bg-crimson px-3 py-2.5 text-[13px] font-medium leading-relaxed shadow-hard-sm"
+              className="mt-3.5 flex items-start gap-2.5 rounded-xl border-2 border-ink border-solid bg-crimson px-3 py-2.5 text-[13px] font-medium leading-relaxed shadow-hard-sm"
             >
               <CircleAlert size={17} className="mt-0.5 shrink-0" aria-hidden="true" />
               <span className="min-w-0">{upload.localErrors[fileError]}</span>
@@ -1043,11 +1043,11 @@ function UploadStage({ copy, language, fileError, onFile, onSample, sampleLoadin
                     type="button"
                     onClick={() => onSample(sample.id)}
                     disabled={busy}
-                    className="group flex w-full items-start gap-3 rounded-2xl border-2 border-ink bg-paper p-3 text-left shadow-hard-sm transition-transform hover:-translate-y-0.5 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:cursor-wait disabled:opacity-70 disabled:active:translate-x-0 disabled:active:translate-y-0 disabled:active:shadow-hard-sm"
+                    className="group flex w-full items-start gap-3 rounded-2xl border-2 border-ink border-solid bg-paper p-3 text-left shadow-hard-sm transition-transform hover:-translate-y-0.5 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:cursor-wait disabled:opacity-70 disabled:active:translate-x-0 disabled:active:translate-y-0 disabled:active:shadow-hard-sm"
                   >
                     <span
                       aria-hidden="true"
-                      className="mt-0.5 grid h-11 w-11 shrink-0 place-items-center rounded-xl border-2 border-ink text-cream"
+                      className="mt-0.5 grid h-11 w-11 shrink-0 place-items-center rounded-xl border-2 border-ink border-solid text-cream"
                       style={{ backgroundColor: sample.swatch }}
                     >
                       {loading ? <LoaderCircle size={20} className="animate-spin" /> : <FileText size={20} />}
@@ -1096,7 +1096,7 @@ function HowItWorks({ copy }) {
               index === 0 ? 'lg:-rotate-1' : index === 2 ? 'lg:rotate-1' : ''
             }`}
           >
-            <span className="inline-flex w-fit items-center rounded-lg border-2 border-ink bg-highlighter px-2 py-1 font-mono text-[11px] font-bold shadow-hard-sm">
+            <span className="inline-flex w-fit items-center rounded-lg border-2 border-ink border-solid bg-highlighter px-2 py-1 font-mono text-[11px] font-bold shadow-hard-sm">
               / {step.n} /
             </span>
             <h3 className="mt-4 font-display text-xl font-bold leading-tight tracking-tight">{step.title}</h3>
@@ -1482,7 +1482,7 @@ export default function App() {
           >
             <span
               aria-hidden="true"
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border-2 border-ink bg-crimson font-display text-lg font-bold shadow-hard-sm transition-transform group-hover:-rotate-6"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border-2 border-ink border-solid bg-crimson font-display text-lg font-bold shadow-hard-sm transition-transform group-hover:-rotate-6"
             >
               R
             </span>
@@ -1549,7 +1549,7 @@ export default function App() {
                       return (
                         <li key={label} className="flex min-w-0 flex-1 items-center gap-1.5 sm:flex-none">
                           <span
-                            className={`inline-flex h-7 min-w-7 shrink-0 items-center justify-center rounded-full border-2 border-ink px-1.5 font-mono text-[10px] font-bold ${
+                            className={`inline-flex h-7 min-w-7 shrink-0 items-center justify-center rounded-full border-2 border-ink border-solid px-1.5 font-mono text-[10px] font-bold ${
                               state === 'current' ? 'bg-highlighter' : state === 'done' ? 'bg-mint' : 'bg-paper text-ink/50'
                             }`}
                           >
@@ -1590,9 +1590,9 @@ export default function App() {
                   </div>
 
                   <aside className="min-w-0 space-y-4">
-                    <div className="rounded-2xl border-2 border-ink bg-paper p-4 shadow-hard-sm">
+                    <div className="rounded-2xl border-2 border-ink border-solid bg-paper p-4 shadow-hard-sm">
                       <div className="flex items-start gap-2.5">
-                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border-2 border-ink bg-cream">
+                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border-2 border-ink border-solid bg-cream">
                           <FileText size={17} aria-hidden="true" />
                         </span>
                         <div className="min-w-0">
@@ -1618,9 +1618,9 @@ export default function App() {
                       </ul>
                     </div>
 
-                    <div className="rounded-2xl border-2 border-ink bg-cobalt p-4 text-cream shadow-hard">
+                    <div className="rounded-2xl border-2 border-ink border-solid bg-cobalt p-4 text-cream shadow-hard">
                       <div className="flex items-start gap-2.5">
-                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border-2 border-ink bg-highlighter text-ink">
+                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border-2 border-ink border-solid bg-highlighter text-ink">
                           <ScanText size={18} aria-hidden="true" />
                         </span>
                         <div className="min-w-0">
@@ -1674,7 +1674,7 @@ export default function App() {
                         <div
                           role="status"
                           aria-live="polite"
-                          className="mt-3 rounded-xl border-2 border-ink bg-ink/90 p-3 text-cream"
+                          className="mt-3 rounded-xl border-2 border-ink border-solid bg-ink/90 p-3 text-cream"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-highlighter">
@@ -1718,21 +1718,21 @@ export default function App() {
               {error && errorCopy && (
                 <div
                   role="alert"
-                  className="mt-5 rounded-2xl border-2 border-ink bg-crimson p-4 text-ink shadow-hard sm:p-5"
+                  className="mt-5 rounded-2xl border-2 border-ink border-solid bg-crimson p-4 text-ink shadow-hard sm:p-5"
                 >
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="grid h-9 w-9 place-items-center rounded-xl border-2 border-ink bg-cream">
+                    <span className="grid h-9 w-9 place-items-center rounded-xl border-2 border-ink border-solid bg-cream">
                       <CircleAlert size={19} aria-hidden="true" />
                     </span>
                     <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em]">{errorCopy.badge}</span>
-                    <code className="rounded-md border-2 border-ink bg-cream px-2 py-0.5 font-mono text-[10px] font-bold">
+                    <code className="rounded-md border-2 border-ink border-solid bg-cream px-2 py-0.5 font-mono text-[10px] font-bold">
                       {error.code}
                     </code>
                   </div>
                   <h2 className="mt-3 font-display text-2xl font-bold leading-tight tracking-tight">{errorCopy.title}</h2>
                   <p className="mt-1.5 max-w-[70ch] text-sm leading-relaxed text-ink/85">{errorCopy.body}</p>
                   {errorCopy.detail && (
-                    <div className="mt-3 rounded-xl border-2 border-ink bg-cream/95 px-3 py-2.5">
+                    <div className="mt-3 rounded-xl border-2 border-ink border-solid bg-cream/95 px-3 py-2.5">
                       <p className="font-mono text-[9.5px] font-bold uppercase tracking-[0.12em] text-ink/55">
                         {errorCopy.detailLabel}
                       </p>
@@ -1777,7 +1777,7 @@ export default function App() {
                   className="mt-5 fixed inset-0 flex items-center justify-center z-50"
                 >
                   <div
-                    className="bg-cream text-cream max-w-md w-full rounded-2xl border-2 border-ink p-6 shadow-hard"
+                    className="bg-cream text-cream max-w-md w-full rounded-2xl border-2 border-ink border-solid p-6 shadow-hard"
                     role="document"
                   >
                     <div className="flex items-center justify-between gap-2 pb-4">
@@ -1844,7 +1844,7 @@ export default function App() {
                     </div>
                     <div className="flex flex-wrap gap-2.5">
                     {/* Triage + Audit Latency + Models */}
-                    <div className="mb-3 p-3 rounded-xl border-2 border-ink bg-paper text-cream shadow-hard-sm">
+                    <div className="mb-3 p-3 rounded-xl border-2 border-ink border-solid bg-paper text-cream shadow-hard-sm">
                       <p className="font-mono text-[9px] font-bold uppercase tracking-[0.08em] text-ink/60">
                         ⚡ Call Latency Breakdown
                       </p>
