@@ -1140,6 +1140,7 @@ function handleHealth(env, cors) {
       models: { triage: TRIAGE_MODEL, audit: AUDIT_MODEL, fallback: FALLBACK_MODEL, keyRotation: true },
       rulepackVersion: RULEPACK_VERSION,
       timestamp: new Date().toISOString(),
+      version: "1.1.0",
     },
     200,
     cors,
