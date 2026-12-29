@@ -1674,7 +1674,7 @@ export default function App() {
                         <div
                           role="status"
                           aria-live="polite"
-                          className="mt-3 rounded-xl border-2 border-ink border-solid bg-ink/90 p-3 text-cream"
+                          className="mt-3 rounded-xl border-2 border-ink border-solid bg-ink/90 p-3 text-cream shadow-md"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-highlighter">
