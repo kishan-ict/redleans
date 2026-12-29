@@ -1385,7 +1385,7 @@ export default function App() {
       setTimerRunning(false);
       setAuditTimer(0);
       setScanStatus('error');
-      setError({ code: 'BAD_RESPONSE', detail: 'Unexpected audit response.' });
+      setError({ code: 'BAD_RESPONSE', detail: 'The service returned an unexpected response. Please try again.' });
       return;
     } catch (scanError) {
       if (scanId !== scanIdRef.current) return;
