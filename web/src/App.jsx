@@ -161,10 +161,10 @@ const COPY = {
             'A Gemma 4 model was not available to this API key. Check model access for gemma-4-26b-a4b-it and gemma-4-31b-it.',
           GEMMA_REQUEST_REJECTED: 'Gemma rejected the request. Check that your API key can use both Gemma 4 models.',
           GEMMA_BUSY: 'Gemma is busy right now. Give it a moment and try again.',
-          GEMMA_UNREACHABLE: 'Could not reach the Redleans Worker. Make sure it is running (npm run dev in worker/) and try again.',
+          GEMMA_UNREACHABLE: 'Service temporarily unavailable. Please try again. Make sure it is running (npm run dev in worker/) and try again.',
           AUDIT_FAILED: 'Gemma returned an incomplete audit. Try a sharper, upright photo.',
           INTERNAL_ERROR: 'The Worker hit an unexpected error. Try again, and check the Worker logs if it keeps happening.',
-          NETWORK_ERROR: 'Could not reach the Redleans Worker. Check your connection and that the Worker is running.',
+          NETWORK_ERROR: 'Service temporarily unavailable. Please try again. Check your connection and that the Worker is running.',
           SCAN_LOCAL_ERROR: 'The image could not be prepared in this browser. Reload the page and try again.',
           BAD_RESPONSE: 'The Worker sent an unexpected response. Check the Worker logs and try again.',
         },
@@ -1304,7 +1304,7 @@ export default function App() {
         setTimerRunning(false);
         setAuditTimer(180 - totalElapsed);
         setScanStatus('error');
-        setError({ code: 'NETWORK_ERROR', detail: 'Could not reach the Redleans Worker.' });
+        setError({ code: 'NETWORK_ERROR', detail: 'Service temporarily unavailable. Please try again.' });
         return;
       }
 
