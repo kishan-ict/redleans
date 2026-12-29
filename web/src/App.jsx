@@ -280,9 +280,9 @@ const COPY = {
       compression: 'On-device compression',
       latency: 'Latency',
       latencyTotal: 'Total',
-      latency🔍 Triage: 'Triage',
+      latencyTriage: 'Triage',
       latencyTools: 'Tools',
-      latency📊 Audit: 'Audit',
+      latencyAudit: 'Audit',
       tokens: 'Token usage',
       tokenInput: 'Input',
       tokenOutput: 'Output',
@@ -539,9 +539,9 @@ const COPY = {
       compression: 'ડિવાઇસ પર કમ્પ્રેશન',
       latency: 'લેટન્સી',
       latencyTotal: 'કુલ',
-      latency🔍 Triage: 'ટ્રાયેજ',
+      latencyTriage: 'ટ્રાયેજ',
       latencyTools: 'ટૂલ્સ',
-      latency📊 Audit: 'ઓડિટ',
+      latencyAudit: 'ઓડિટ',
       tokens: 'ટોકન વપરાશ',
       tokenInput: 'ઇનપુટ',
       tokenOutput: 'આઉટપુટ',
@@ -798,9 +798,9 @@ const COPY = {
       compression: 'डिवाइस पर कम्प्रेशन',
       latency: 'लेटेंसी',
       latencyTotal: 'कुल',
-      latency🔍 Triage: 'ट्रायाज',
+      latencyTriage: 'ट्रायाज',
       latencyTools: 'टूल्स',
-      latency📊 Audit: 'ऑडिट',
+      latencyAudit: 'ऑडिट',
       tokens: 'टोकन खपत',
       tokenInput: 'इनपुट',
       tokenOutput: 'आउटपुट',
@@ -1866,7 +1866,7 @@ export default function App() {
                         <div>
                           <span className="font-mono text-[10px] text-cream/60">🤖 Models Used:</span>
                           <span className="font-mono font-bold uppercase text-ink/70 sm:text-sm">
-                            🔍 Triage: {triageModel} ✅ ✅, 📊 Audit: {auditModel} ✅
+                            🔍 Triage: {triageModel} ✅, 📊 Audit: {auditModel} ✅
                           </span>
                         </div>
                       </div>
