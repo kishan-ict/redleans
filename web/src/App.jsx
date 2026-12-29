@@ -130,7 +130,7 @@ const COPY = {
         title: 'Your fine-print report',
         newDoc: 'New document',
         openInspector: 'Gemma Inspector',
-        inspectorHint: 'See models, latency, token counts, Worker tool calls and raw JSON.',
+        inspectorHint: 'See models, latency, token counts, Worker tool calls, key rotation logs and raw JSON.',
       },
       errors: {
         badge: 'AUDIT INTERRUPTED',
