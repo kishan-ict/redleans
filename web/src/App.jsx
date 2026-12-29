@@ -49,7 +49,7 @@ const COPY = {
       languageAria: 'Interface and report language',
       inspectorButton: 'Inspector',
       hero: {
-        kicker: 'FOR INDIAN STUDENTS, RENTERS & FRESHERS',
+        kicker: 'FOR INDIAN STUDENTS, RENTERS FOR INDIAN STUDENTS, RENTERS & FRESHERS FRESHERS v2',
         titleTop: 'Read the',
         titleHighlight: 'fine print.',
         titleBottom: 'Before you sign.',
