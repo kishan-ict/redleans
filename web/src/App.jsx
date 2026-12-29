@@ -112,7 +112,7 @@ const COPY = {
         languageNote: 'Clause quotes stay in the document’s original language.',
         scanButton: 'Audit this document',
         scanningButton: 'Reading the fine print…',
-        auditAgainButton: 'Audit again',
+        auditAgainButton: 'Audit again v2',
         cancelButton: 'Cancel scan',
         preparingNote: 'Preparing the image preview…',
         statusTitle: 'What Gemma is doing',
