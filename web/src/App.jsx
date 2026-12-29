@@ -282,7 +282,7 @@ const COPY = {
       latencyTotal: 'Total',
       latency🔍 Triage: 'Triage',
       latencyTools: 'Tools',
-      latencyAudit: 'Audit',
+      latency📊 Audit: 'Audit',
       tokens: 'Token usage',
       tokenInput: 'Input',
       tokenOutput: 'Output',
@@ -541,7 +541,7 @@ const COPY = {
       latencyTotal: 'કુલ',
       latency🔍 Triage: 'ટ્રાયેજ',
       latencyTools: 'ટૂલ્સ',
-      latencyAudit: 'ઓડિટ',
+      latency📊 Audit: 'ઓડિટ',
       tokens: 'ટોકન વપરાશ',
       tokenInput: 'ઇનપુટ',
       tokenOutput: 'આઉટપુટ',
@@ -800,7 +800,7 @@ const COPY = {
       latencyTotal: 'कुल',
       latency🔍 Triage: 'ट्रायाज',
       latencyTools: 'टूल्स',
-      latencyAudit: 'ऑडिट',
+      latency📊 Audit: 'ऑडिट',
       tokens: 'टोकन खपत',
       tokenInput: 'इनपुट',
       tokenOutput: 'आउटपुट',
@@ -1857,7 +1857,7 @@ export default function App() {
                           <span className="font-mono text-[10px] text-cream/60">/</span>
                         </div>
                         <div>
-                          <span className="font-mono text-[10px] text-cream/60">Audit:</span>
+                          <span className="font-mono text-[10px] text-cream/60">📊 Audit:</span>
                           <span className="font-mono font-bold text-highlighter">{auditLatencyMs / 1000}s</span>
                         </div>
                         <div>
@@ -1866,7 +1866,7 @@ export default function App() {
                         <div>
                           <span className="font-mono text-[10px] text-cream/60">Models:</span>
                           <span className="font-mono font-bold uppercase text-ink/70 sm:text-sm">
-                            🔍 Triage: {triageModel}, Audit: {auditModel}
+                            🔍 Triage: {triageModel}, 📊 Audit: {auditModel}
                           </span>
                         </div>
                       </div>
