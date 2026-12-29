@@ -165,7 +165,7 @@ const COPY = {
           AUDIT_FAILED: 'Gemma returned an incomplete audit. Try a sharper, upright photo.',
           INTERNAL_ERROR: 'The Worker hit an unexpected error. Try again, and check the Worker logs if it keeps happening.',
           NETWORK_ERROR: 'Service temporarily unavailable. Please try again. Check your connection and that the Worker is running.',
-          SCAN_LOCAL_ERROR: 'The image could not be prepared in this browser. Reload the page and try again.',
+          SCAN_LOCAL_ERROR: 'Unable to process the uploaded image. Please try a different file.in this browser. Reload the page and try again.',
           BAD_RESPONSE: 'The Worker sent an unexpected response. Check the Worker logs and try again.',
         },
       },
@@ -1401,7 +1401,7 @@ export default function App() {
       setTimerRunning(false);
       setAuditTimer(180 - totalElapsed);
       setScanStatus('error');
-      setError({ code: 'SCAN_LOCAL_ERROR', detail: scanError?.message || 'The image could not be prepared.' });
+      setError({ code: 'SCAN_LOCAL_ERROR', detail: scanError?.message || 'Unable to process the uploaded image. Please try a different file.' });
       return;
     } finally {
       if (abortRef.current === controller) abortRef.current = null;
