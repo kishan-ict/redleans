@@ -110,7 +110,7 @@ const COPY = {
         scanBody: 'The edited JPEG is sent to your Redleans Worker, where Gemma 4 reads it and deterministic tools do the money math. Nothing is stored.',
         languageTitle: 'Report language',
         languageNote: 'Clause quotes stay in the document’s original language.',
-        scanButton: 'Audit this document',
+        scanButton: 'Audit this document v2',
         scanningButton: 'Reading the fine print…',
         auditAgainButton: 'Audit again v2',
         cancelButton: 'Cancel scan',
