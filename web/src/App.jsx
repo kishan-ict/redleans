@@ -208,7 +208,7 @@ const COPY = {
     languages: { en: 'English', gu: 'ગુજરાતી', hi: 'हिन्दी' },
     scorecard: {
       resultTag: 'FINE-PRINT REPORT',
-      scoreLabel: 'RISK SCORE',
+      scoreLabel: 'RISK SCORE v2',
       verdicts: {
         RED: { label: 'HIGH RISK', headline: 'Serious traps found. Do not sign as-is.' },
         YELLOW: { label: 'NEGOTIATE FIRST', headline: 'Some one-sided terms need a rewrite.' },
