@@ -1137,7 +1137,7 @@ function handleHealth(env, cors) {
       status: 'ok',
       service: 'redleans-api',
       geminiConfigured: env.GEMINI_API_KEY ? env.GEMINI_API_KEY.split(",").length + " keys" : 0,
-      models: { triage: TRIAGE_MODEL, audit: AUDIT_MODEL, fallback: FALLBACK_MODEL },
+      models: { triage: TRIAGE_MODEL, audit: AUDIT_MODEL, fallback: FALLBACK_MODEL, keyRotation: true },
       rulepackVersion: RULEPACK_VERSION,
       timestamp: new Date().toISOString(),
     },
