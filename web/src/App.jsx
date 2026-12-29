@@ -1683,7 +1683,7 @@ export default function App() {
 
                     {/* Key Info Display */}
                     <div className="mt-1.5 flex items-center gap-2 text-xs text-cream/80">
-                      <span className="font-mono font-bold text-ink/60">Key {currentKeyIndex + 1}/{totalKeys}</span>
+                      <span className="font-mono font-bold text-ink/60">🔑 Using Key {currentKeyIndex + 1} of {totalKeys}</span>
                       {keyFailureCount > 0 && (
                         <span className="text-crimson">• {keyFailureCount} failure(s)</span>
                       )}
