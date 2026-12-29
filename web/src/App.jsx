@@ -1688,7 +1688,7 @@ export default function App() {
                         <span className="text-crimson">⚠️ {keyFailureCount} failure(s)</span>
                       )}
                       {keySwitchCount > 0 && (
-                        <span className="text-highlighter">• Switched {keySwitchCount} time(s)</span>
+                        <span className="text-highlighter">🔄 Switched {keySwitchCount} time(s)</span>
                       )}
                     </div>
                           </div>
