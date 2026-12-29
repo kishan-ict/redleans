@@ -1866,7 +1866,7 @@ export default function App() {
                         <div>
                           <span className="font-mono text-[10px] text-cream/60">🤖 Models Used:</span>
                           <span className="font-mono font-bold uppercase text-ink/70 sm:text-sm">
-                            🔍 Triage: {triageModel} ✅, 📊 Audit: {auditModel}
+                            🔍 Triage: {triageModel} ✅, 📊 Audit: {auditModel} ✅
                           </span>
                         </div>
                       </div>
