@@ -1846,7 +1846,7 @@ export default function App() {
                     {/* Triage + Audit Latency + Models */}
                     <div className="mb-3 p-3 rounded-xl border-2 border-ink bg-paper text-cream shadow-hard-sm">
                       <p className="font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-ink/60">
-                        Call Latency
+                        ⚡ Call Latency Breakdown
                       </p>
                       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3">
                         <div>
