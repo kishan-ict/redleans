@@ -820,11 +820,6 @@ function buildTelemetry(state, startedAt) {
     toolPhaseSkipped: state.toolPhaseSkipped,
     toolPhaseError: state.toolPhaseError || null,
     rulepackVersion: RULEPACK_VERSION,
-    // Key usage info from 3-account rotation
-    currentKeyIndex: state.currentKeyIndex,
-    totalKeys: state.totalKeys,
-    keyFailureCount: state.keyFailureCount,
-    keySwitchCount: state.keySwitchCount,
   };
 }
 
@@ -914,25 +909,6 @@ async function handleAudit(request, env, cors) {
     }
 
     const ai = new GoogleGenAI({ apiKey: env.GEMINI_API_KEY });
-    // Multi-key support: parse comma-separated API keys
-    const rawApiKey = env.GEMINI_API_KEY || '';
-    const apiKeys = rawApiKey.split(',').map(k => k.trim()).filter(k => k.length > 0);
-    const totalKeys = apiKeys.length;
-    
-    // Key rotation state
-    let currentKeyIndex = 0;  // Which key to use next
-    let keyFailureCount = 0;  // Consecutive failures with current key
-    const maxKeyFailures = 3;  // Rotate after this many failures
-    
-    // Function to get current API key
-    const getCurrentApiKey = () => apiKeys[currentKeyIndex % totalKeys];
-    const getKeyInfo = () => ({
-      index: currentKeyIndex + 1,
-      total: totalKeys,
-      key: getCurrentApiKey().slice(0, 20) + '...'
-    });
-
-    // When error occurs, rotate key on 503
     // This will be handled in the callGemma error handling
     const usageTotals = state.usage;
     const runtime = { ai, telemetry: state, usageTotals };
@@ -1136,11 +1112,10 @@ function handleHealth(env, cors) {
     {
       status: 'ok',
       service: 'redleans-api',
-      geminiConfigured: env.GEMINI_API_KEY ? env.GEMINI_API_KEY.split(",").length + " keys" : 0,
-      models: { triage: TRIAGE_MODEL, audit: AUDIT_MODEL, fallback: FALLBACK_MODEL, keyRotation: true },
+      geminiConfigured: Boolean(env.GEMINI_API_KEY),
+      models: { triage: TRIAGE_MODEL, audit: AUDIT_MODEL, fallback: FALLBACK_MODEL },
       rulepackVersion: RULEPACK_VERSION,
       timestamp: new Date().toISOString(),
-      version: "1.1.0",
     },
     200,
     cors,

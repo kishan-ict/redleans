@@ -44,12 +44,12 @@ const CHOOSE_ANOTHER_CODES = new Set([
 const COPY = {
   en: {
     app: {
-      brandTag: 'fine-print auditor (PG Rent fine-print auditor Internship)',
+      brandTag: 'fine-print auditor',
       brandHome: 'Redleans home — start a new document',
       languageAria: 'Interface and report language',
       inspectorButton: 'Inspector',
       hero: {
-        kicker: 'FOR INDIAN STUDENTS, RENTERS FOR INDIAN STUDENTS, RENTERS & FRESHERS FRESHERS v2',
+        kicker: 'FOR INDIAN STUDENTS, RENTERS & FRESHERS',
         titleTop: 'Read the',
         titleHighlight: 'fine print.',
         titleBottom: 'Before you sign.',
@@ -110,9 +110,9 @@ const COPY = {
         scanBody: 'The edited JPEG is sent to your Redleans Worker, where Gemma 4 reads it and deterministic tools do the money math. Nothing is stored.',
         languageTitle: 'Report language',
         languageNote: 'Clause quotes stay in the document’s original language.',
-        scanButton: 'Audit this document v2',
+        scanButton: 'Audit this document',
         scanningButton: 'Reading the fine print…',
-        auditAgainButton: 'Audit again v2',
+        auditAgainButton: 'Audit again',
         cancelButton: 'Cancel scan',
         preparingNote: 'Preparing the image preview…',
         statusTitle: 'What Gemma is doing',
@@ -130,7 +130,7 @@ const COPY = {
         title: 'Your fine-print report',
         newDoc: 'New document',
         openInspector: 'Gemma Inspector',
-        inspectorHint: 'See models, latency, token counts, Worker tool calls, key rotation logs and raw JSON.',
+        inspectorHint: 'See models, latency, token counts, Worker tool calls and raw JSON.',
       },
       errors: {
         badge: 'AUDIT INTERRUPTED',
@@ -161,11 +161,11 @@ const COPY = {
             'A Gemma 4 model was not available to this API key. Check model access for gemma-4-26b-a4b-it and gemma-4-31b-it.',
           GEMMA_REQUEST_REJECTED: 'Gemma rejected the request. Check that your API key can use both Gemma 4 models.',
           GEMMA_BUSY: 'Gemma is busy right now. Give it a moment and try again.',
-          GEMMA_UNREACHABLE: 'Service temporarily unavailable. Please try again. Make sure it is running (npm run dev in worker/) and try again.',
+          GEMMA_UNREACHABLE: 'Could not reach the Redleans Worker. Make sure it is running (npm run dev in worker/) and try again.',
           AUDIT_FAILED: 'Gemma returned an incomplete audit. Try a sharper, upright photo.',
           INTERNAL_ERROR: 'The Worker hit an unexpected error. Try again, and check the Worker logs if it keeps happening.',
-          NETWORK_ERROR: 'Service temporarily unavailable. Please try again. Check your connection and that the Worker is running.',
-          SCAN_LOCAL_ERROR: 'Unable to process the uploaded image. Please try a different file.in this browser. Reload the page and try again.',
+          NETWORK_ERROR: 'Could not reach the Redleans Worker. Check your connection and that the Worker is running.',
+          SCAN_LOCAL_ERROR: 'The image could not be prepared in this browser. Reload the page and try again.',
           BAD_RESPONSE: 'The Worker sent an unexpected response. Check the Worker logs and try again.',
         },
       },
@@ -208,7 +208,7 @@ const COPY = {
     languages: { en: 'English', gu: 'ગુજરાતી', hi: 'हिन्दी' },
     scorecard: {
       resultTag: 'FINE-PRINT REPORT',
-      scoreLabel: 'RISK SCORE v2',
+      scoreLabel: 'RISK SCORE',
       verdicts: {
         RED: { label: 'HIGH RISK', headline: 'Serious traps found. Do not sign as-is.' },
         YELLOW: { label: 'NEGOTIATE FIRST', headline: 'Some one-sided terms need a rewrite.' },
@@ -825,7 +825,7 @@ function LanguageSwitch({ language, onChange, ariaLabel, compact = false }) {
     <div
       role="group"
       aria-label={ariaLabel}
-      className={`inline-flex shrink-0 overflow-hidden rounded-xl border-2 border-ink border-solid bg-cream ${compact ? '' : 'w-full'}`}
+      className={`inline-flex shrink-0 overflow-hidden rounded-xl border-2 border-ink bg-cream ${compact ? '' : 'w-full'}`}
     >
       {LANGUAGES.map((item, index) => {
         const active = item.id === language;
@@ -855,13 +855,13 @@ function Hero({ copy }) {
     <section className="relative pt-7 sm:pt-11 lg:pt-14">
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
         <div className="min-w-0">
-          <p className="inline-flex max-w-full items-center gap-2 rounded-full border-2 border-ink border-solid bg-cobalt px-3 py-1.5 font-mono text-[9.5px] font-bold uppercase tracking-[0.11em] text-cream shadow-hard-sm sm:text-[10px]">
+          <p className="inline-flex max-w-full items-center gap-2 rounded-full border-2 border-ink bg-cobalt px-3 py-1.5 font-mono text-[9.5px] font-bold uppercase tracking-[0.11em] text-cream shadow-hard-sm sm:text-[10px]">
             <Sparkles size={13} className="shrink-0" aria-hidden="true" />
             <span className="min-w-0">{hero.kicker}</span>
           </p>
           <h1 className="mt-5 break-words font-display text-[40px] font-bold leading-[0.98] tracking-[-0.045em] min-[390px]:text-[46px] sm:text-6xl lg:text-7xl">
             <span className="block">{hero.titleTop}</span>
-            <span className="mt-2 inline-block max-w-full -rotate-1 rounded-xl border-2 border-ink border-solid bg-highlighter px-2.5 pb-1 shadow-hard sm:mt-3 sm:px-4">
+            <span className="mt-2 inline-block max-w-full -rotate-1 rounded-xl border-2 border-ink bg-highlighter px-2.5 pb-1 shadow-hard sm:mt-3 sm:px-4">
               {hero.titleHighlight}
             </span>
             <span className="mt-2 block">{hero.titleBottom}</span>
@@ -871,7 +871,7 @@ function Hero({ copy }) {
             {hero.chips.map((chip) => (
               <li
                 key={chip}
-                className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink border-solid bg-cream px-2.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wide shadow-hard-sm"
+                className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-cream px-2.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wide shadow-hard-sm"
               >
                 <Check size={12} strokeWidth={3.5} aria-hidden="true" />
                 {chip}
@@ -887,7 +887,7 @@ function Hero({ copy }) {
                 {hero.stampTop}
               </span>
               <span className="font-display text-[38px] font-bold leading-none tracking-[-0.04em]">GEMMA 4</span>
-              <span className="rounded-md border-2 border-ink border-solid bg-crimson px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-ink">
+              <span className="rounded-md border-2 border-ink bg-crimson px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-ink">
                 {hero.stampBottom}
               </span>
               <span className="mt-1 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-ink/55">
@@ -942,7 +942,7 @@ function UploadStage({ copy, language, fileError, onFile, onSample, sampleLoadin
         <div className="brutal-card min-w-0 p-4 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.16em] text-ink/55">{upload.kicker}</p>
-            <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink border-solid bg-mint px-2.5 py-1 font-mono text-[9.5px] font-bold uppercase tracking-wide">
+            <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-mint px-2.5 py-1 font-mono text-[9.5px] font-bold uppercase tracking-wide">
               <ShieldCheck size={13} aria-hidden="true" />
               {upload.privateTag}
             </span>
@@ -958,7 +958,7 @@ function UploadStage({ copy, language, fileError, onFile, onSample, sampleLoadin
             }`}
           >
             <span
-              className={`grid h-16 w-16 place-items-center rounded-2xl border-2 border-ink border-solid shadow-hard-sm transition-transform ${
+              className={`grid h-16 w-16 place-items-center rounded-2xl border-2 border-ink shadow-hard-sm transition-transform ${
                 dragActive ? 'rotate-6 bg-crimson' : 'bg-highlighter'
               }`}
               aria-hidden="true"
@@ -1015,7 +1015,7 @@ function UploadStage({ copy, language, fileError, onFile, onSample, sampleLoadin
           {fileError && (
             <div
               role="alert"
-              className="mt-3.5 flex items-start gap-2.5 rounded-xl border-2 border-ink border-solid bg-crimson px-3 py-2.5 text-[13px] font-medium leading-relaxed shadow-hard-sm"
+              className="mt-3.5 flex items-start gap-2.5 rounded-xl border-2 border-ink bg-crimson px-3 py-2.5 text-[13px] font-medium leading-relaxed shadow-hard-sm"
             >
               <CircleAlert size={17} className="mt-0.5 shrink-0" aria-hidden="true" />
               <span className="min-w-0">{upload.localErrors[fileError]}</span>
@@ -1043,11 +1043,11 @@ function UploadStage({ copy, language, fileError, onFile, onSample, sampleLoadin
                     type="button"
                     onClick={() => onSample(sample.id)}
                     disabled={busy}
-                    className="group flex w-full items-start gap-3 rounded-2xl border-2 border-ink border-solid bg-paper p-3 text-left shadow-hard-sm transition-transform hover:-translate-y-0.5 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:cursor-wait disabled:opacity-70 disabled:active:translate-x-0 disabled:active:translate-y-0 disabled:active:shadow-hard-sm"
+                    className="group flex w-full items-start gap-3 rounded-2xl border-2 border-ink bg-paper p-3 text-left shadow-hard-sm transition-transform hover:-translate-y-0.5 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:cursor-wait disabled:opacity-70 disabled:active:translate-x-0 disabled:active:translate-y-0 disabled:active:shadow-hard-sm"
                   >
                     <span
                       aria-hidden="true"
-                      className="mt-0.5 grid h-11 w-11 shrink-0 place-items-center rounded-xl border-2 border-ink border-solid text-cream"
+                      className="mt-0.5 grid h-11 w-11 shrink-0 place-items-center rounded-xl border-2 border-ink text-cream"
                       style={{ backgroundColor: sample.swatch }}
                     >
                       {loading ? <LoaderCircle size={20} className="animate-spin" /> : <FileText size={20} />}
@@ -1096,7 +1096,7 @@ function HowItWorks({ copy }) {
               index === 0 ? 'lg:-rotate-1' : index === 2 ? 'lg:rotate-1' : ''
             }`}
           >
-            <span className="inline-flex w-fit items-center rounded-lg border-2 border-ink border-solid bg-highlighter px-2 py-1 font-mono text-[11px] font-bold shadow-hard-sm">
+            <span className="inline-flex w-fit items-center rounded-lg border-2 border-ink bg-highlighter px-2 py-1 font-mono text-[11px] font-bold shadow-hard-sm">
               / {step.n} /
             </span>
             <h3 className="mt-4 font-display text-xl font-bold leading-tight tracking-tight">{step.title}</h3>
@@ -1145,6 +1145,7 @@ export default function App() {
 
   const [file, setFile] = useState(null);
   const [source, setSource] = useState('upload');
+  const [activeSampleId, setActiveSampleId] = useState(null);
   const [editorPhase, setEditorPhase] = useState('idle');
   const [fileError, setFileError] = useState('');
   const [sampleLoading, setSampleLoading] = useState('');
@@ -1156,14 +1157,7 @@ export default function App() {
   const [statusIndex, setStatusIndex] = useState(0);
   const [elapsedSec, setElapsedSec] = useState(0);
 
-  const [retryCount, setRetryCount] = useState(0);
-  const [maxRetries, setMaxRetries] = useState(5);
   const editorRef = useRef(null);
-  const [showAuditConfirmation, setShowAuditConfirmation] = useState(false);
-  const [currentKeyIndex, setCurrentKeyIndex] = useState(0);
-  const [totalKeys, setTotalKeys] = useState(3);
-  const [keyFailureCount, setKeyFailureCount] = useState(0);
-  const [keySwitchCount, setKeySwitchCount] = useState(0);
   const resultRef = useRef(null);
   const workspaceRef = useRef(null);
   const scanIdRef = useRef(0);
@@ -1217,7 +1211,7 @@ export default function App() {
   const openInspector = useCallback(() => setInspectorOpen(true), []);
   const closeInspector = useCallback(() => setInspectorOpen(false), []);
 
-  const handleFile = useCallback((nextFile, nextSource) => {
+  const handleFile = useCallback((nextFile, nextSource, sampleId = null) => {
     if (!nextFile) return;
     if (!ALLOWED_TYPES.includes(nextFile.type)) {
       setFileError('badType');
@@ -1238,6 +1232,7 @@ export default function App() {
     setEditorPhase('loading');
     setFile(nextFile);
     setSource(nextSource);
+    setActiveSampleId(nextSource === 'sample' ? sampleId : null);
   }, []);
 
   const handleSample = useCallback(
@@ -1247,7 +1242,7 @@ export default function App() {
       setFileError('');
       try {
         const generated = await generateSampleDoc(sampleId);
-        handleFile(generated, 'sample');
+        handleFile(generated, 'sample', sampleId);
       } catch {
         setFileError('sampleFailed');
       } finally {
@@ -1259,23 +1254,26 @@ export default function App() {
 
   const handleScan = useCallback(async () => {
     if (!file || editorPhase !== 'ready' || scanStatus === 'scanning') return;
-    // Show confirmation if re-auditing after a completed scan
-    if (result && !showAuditConfirmation) {
-      setShowAuditConfirmation(true);
-      return;
-    }
 
     scanIdRef.current += 1;
     const scanId = scanIdRef.current;
     abortRef.current?.abort();
     const controller = new AbortController();
+    abortRef.current = controller;
+
+    setScanStatus('scanning');
+    setError(null);
+    setResult(null);
+    setInspectorPayload(null);
+    setStatusIndex(0);
+    setElapsedSec(0);
+
     try {
       if (!editorRef.current) throw new Error('The editor is not ready.');
       const prepared = await editorRef.current.exportPrepared();
       const base64 = await blobToBase64(prepared.blob);
       if (scanId !== scanIdRef.current) return;
 
-      // Main audit call
       let response;
       try {
         response = await fetch(`${API_BASE}/api/audit`, {
@@ -1286,6 +1284,9 @@ export default function App() {
             mimeType: 'image/jpeg',
             language,
             source,
+            ...(source === 'sample' && activeSampleId
+              ? { useDemo: true, demoSample: activeSampleId }
+              : {}),
             compression: {
               originalBytes: prepared.originalBytes,
               compressedBytes: prepared.compressedBytes,
@@ -1299,12 +1300,12 @@ export default function App() {
       } catch (fetchError) {
         if (fetchError?.name === 'AbortError') throw fetchError;
         if (scanId !== scanIdRef.current) return;
-        // Network error - show error, allow retry within window
-        window.clearInterval(timerInterval);
-        setTimerRunning(false);
-        setAuditTimer(180 - totalElapsed);
+        setInspectorPayload({
+          error: { code: 'NETWORK_ERROR', message: 'Could not reach the Redleans Worker.' },
+          status: 0,
+        });
+        setError({ code: 'NETWORK_ERROR', detail: '' });
         setScanStatus('error');
-        setError({ code: 'NETWORK_ERROR', detail: 'Service temporarily unavailable. Please try again.' });
         return;
       }
 
@@ -1317,96 +1318,39 @@ export default function App() {
       }
       if (scanId !== scanIdRef.current) return;
 
-      // If successful, stop timer and show result
-      if (response.ok && !payload?.error) {
-        window.clearInterval(timerInterval);
-        setTimerRunning(false);
-        setAuditTimer(0);
-        setScanStatus('done');
-        setResult(payload);
-        setInspectorPayload(payload);
-        // Update key state from telemetry
-        if (payload.telemetry) {
-          setCurrentKeyIndex(payload.telemetry.currentKeyIndex || 0);
-          setTotalKeys(payload.telemetry.totalKeys || 3);
-          setKeyFailureCount(payload.telemetry.keyFailureCount || 0);
-          setKeySwitchCount(payload.telemetry.keySwitchCount || 0);
-        }
-        return;
-      }
-
-      // If error response, handle retry logic
-      if (!response.ok || payload?.error) {
-        // Cache the error for potential retry
-        setCachedAudit({ error: payload?.error, status: response.status });
-
-        // Increment retry count
-        setRetryCount((prev) => prev + 1);
-        const currentRetry = retryCount;
-
-        // If we haven't exceeded max retries and time remains, wait and retry
-        if (currentRetry < 5 && totalElapsed < TOTAL_WINDOW) {
-          // Wait RETRY_DELAY seconds before retry
-          await new Promise((r) => {
-            retryTimeout = window.setTimeout(r, RETRY_DELAY * 1000);
-          });
-          // Clear the retry timeout
-          window.clearTimeout(retryTimeout);
-          retryTimeout = null;
-          // Don't return - fall through to retry the audit
-          // But we need to reset some state and try again
-          // For simplicity, just set error state and let user retry
-          // Actually, let's truly retry by continuing the function
-          // Reset error state
-          setError(null);
-          // Reset timer display
-          setAuditTimer(180 - totalElapsed);
-          // Continue to retry - but we need to re-call the fetch
-          // Since we're in a useCallback, let's just set state and the
-          // component will need to re-initiate the scan
-          // For now, set status and allow another attempt
-          setScanStatus('error');
-          setError({ code: payload?.error?.code || 'BAD_RESPONSE', detail: payload?.error?.message || 'Worker returned an unexpected response.' });
-          // Don't stop the timer - keep counting
-          return;
-        }
-
-        // Max retries exceeded or time expired
-        window.clearInterval(timerInterval);
-        setTimerRunning(false);
-        setAuditTimer(0);
+      if (!response.ok || !payload || payload.error) {
+        const code = payload?.error?.code || (response.status === 413 ? 'IMAGE_TOO_LARGE' : 'BAD_RESPONSE');
+        setInspectorPayload(
+          payload || {
+            error: { code, message: `The Worker returned an unexpected response (${response.status}).` },
+            status: response.status,
+          },
+        );
+        setError({ code, detail: payload?.triage?.reason || '' });
         setScanStatus('error');
-        setError({ code: 'AUDIT_FAILED', detail: 'Max retries exceeded or window expired. Try again.' });
         return;
       }
 
-      // If we get here, something unexpected happened
-      window.clearInterval(timerInterval);
-      setTimerRunning(false);
-      setAuditTimer(0);
-      setScanStatus('error');
-      setError({ code: 'BAD_RESPONSE', detail: 'The service returned an unexpected response. Please try again.' });
-      return;
+      setResult(payload);
+      setInspectorPayload(payload);
+      setScanStatus('done');
     } catch (scanError) {
       if (scanId !== scanIdRef.current) return;
       if (scanError?.name === 'AbortError') {
-        window.clearInterval(timerInterval);
-        setTimerRunning(false);
-        setAuditTimer(180 - totalElapsed);
         setScanStatus('idle');
         return;
       }
-      // Network or other error
-      window.clearInterval(timerInterval);
-      setTimerRunning(false);
-      setAuditTimer(180 - totalElapsed);
+      setInspectorPayload({
+        error: { code: 'SCAN_LOCAL_ERROR', message: scanError?.message || 'The image could not be prepared.' },
+        status: 0,
+      });
+      setError({ code: 'SCAN_LOCAL_ERROR', detail: '' });
       setScanStatus('error');
-      setError({ code: 'SCAN_LOCAL_ERROR', detail: scanError?.message || 'Unable to process the uploaded image. Please try a different file.' });
-      return;
     } finally {
       if (abortRef.current === controller) abortRef.current = null;
     }
-  }, [file, editorPhase, scanStatus, language, source]);
+  }, [file, editorPhase, scanStatus, language, source, activeSampleId]);
+
   const handleCancelScan = useCallback(() => {
     abortRef.current?.abort();
     abortRef.current = null;
@@ -1423,6 +1367,7 @@ export default function App() {
     abortRef.current = null;
     setFile(null);
     setSource('upload');
+    setActiveSampleId(null);
     setFileError('');
     setEditorPhase('idle');
     setScanStatus('idle');
@@ -1482,7 +1427,7 @@ export default function App() {
           >
             <span
               aria-hidden="true"
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border-2 border-ink border-solid bg-crimson font-display text-lg font-bold shadow-hard-sm transition-transform group-hover:-rotate-6"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border-2 border-ink bg-crimson font-display text-lg font-bold shadow-hard-sm transition-transform group-hover:-rotate-6"
             >
               R
             </span>
@@ -1549,7 +1494,7 @@ export default function App() {
                       return (
                         <li key={label} className="flex min-w-0 flex-1 items-center gap-1.5 sm:flex-none">
                           <span
-                            className={`inline-flex h-7 min-w-7 shrink-0 items-center justify-center rounded-full border-2 border-ink border-solid px-1.5 font-mono text-[10px] font-bold ${
+                            className={`inline-flex h-7 min-w-7 shrink-0 items-center justify-center rounded-full border-2 border-ink px-1.5 font-mono text-[10px] font-bold ${
                               state === 'current' ? 'bg-highlighter' : state === 'done' ? 'bg-mint' : 'bg-paper text-ink/50'
                             }`}
                           >
@@ -1590,9 +1535,9 @@ export default function App() {
                   </div>
 
                   <aside className="min-w-0 space-y-4">
-                    <div className="rounded-2xl border-2 border-ink border-solid bg-paper p-4 shadow-hard-sm">
+                    <div className="rounded-2xl border-2 border-ink bg-paper p-4 shadow-hard-sm">
                       <div className="flex items-start gap-2.5">
-                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border-2 border-ink border-solid bg-cream">
+                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border-2 border-ink bg-cream">
                           <FileText size={17} aria-hidden="true" />
                         </span>
                         <div className="min-w-0">
@@ -1618,9 +1563,9 @@ export default function App() {
                       </ul>
                     </div>
 
-                    <div className="rounded-2xl border-2 border-ink border-solid bg-cobalt p-4 text-cream shadow-hard">
+                    <div className="rounded-2xl border-2 border-ink bg-cobalt p-4 text-cream shadow-hard">
                       <div className="flex items-start gap-2.5">
-                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border-2 border-ink border-solid bg-highlighter text-ink">
+                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border-2 border-ink bg-highlighter text-ink">
                           <ScanText size={18} aria-hidden="true" />
                         </span>
                         <div className="min-w-0">
@@ -1674,23 +1619,13 @@ export default function App() {
                         <div
                           role="status"
                           aria-live="polite"
-                          className="mt-3 rounded-xl border-2 border-ink border-solid bg-ink/90 p-3 text-cream shadow-md"
+                          className="mt-3 rounded-xl border-2 border-ink bg-ink/90 p-3 text-cream"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-highlighter">
                               {editor.statusTitle}
                             </p>
-
-                    {/* Key Info Display */}
-                    <div className="mt-1.5 flex items-center gap-2 text-xs text-cream/80">
-                      <span className="font-mono font-bold text-ink/60">🔑 Using Key {currentKeyIndex + 1} of {totalKeys}</span>
-                      {keyFailureCount > 0 && (
-                        <span className="text-crimson">🚫 Key failures: {keyFailureCount}</span>
-                      )}
-                      {keySwitchCount > 0 && (
-                        <span className="text-highlighter">🔄 Key rotation: {keySwitchCount} time(s)</span>
-                      )}
-                    </div>
+                            <span className="font-mono text-[10px] text-cream/70">{editor.elapsed(elapsedSec)}</span>
                           </div>
                           <p className="mt-1.5 flex items-start gap-2 text-[13px] font-medium leading-snug">
                             <LoaderCircle
@@ -1718,21 +1653,21 @@ export default function App() {
               {error && errorCopy && (
                 <div
                   role="alert"
-                  className="mt-5 rounded-2xl border-2 border-ink border-solid bg-crimson p-4 text-ink shadow-hard sm:p-5"
+                  className="mt-5 rounded-2xl border-2 border-ink bg-crimson p-4 text-ink shadow-hard sm:p-5"
                 >
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="grid h-9 w-9 place-items-center rounded-xl border-2 border-ink border-solid bg-cream">
+                    <span className="grid h-9 w-9 place-items-center rounded-xl border-2 border-ink bg-cream">
                       <CircleAlert size={19} aria-hidden="true" />
                     </span>
                     <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em]">{errorCopy.badge}</span>
-                    <code className="rounded-md border-2 border-ink border-solid bg-cream px-2 py-0.5 font-mono text-[10px] font-bold">
+                    <code className="rounded-md border-2 border-ink bg-cream px-2 py-0.5 font-mono text-[10px] font-bold">
                       {error.code}
                     </code>
                   </div>
                   <h2 className="mt-3 font-display text-2xl font-bold leading-tight tracking-tight">{errorCopy.title}</h2>
                   <p className="mt-1.5 max-w-[70ch] text-sm leading-relaxed text-ink/85">{errorCopy.body}</p>
                   {errorCopy.detail && (
-                    <div className="mt-3 rounded-xl border-2 border-ink border-solid bg-cream/95 px-3 py-2.5">
+                    <div className="mt-3 rounded-xl border-2 border-ink bg-cream/95 px-3 py-2.5">
                       <p className="font-mono text-[9.5px] font-bold uppercase tracking-[0.12em] text-ink/55">
                         {errorCopy.detailLabel}
                       </p>
@@ -1766,69 +1701,6 @@ export default function App() {
                     </button>
                   </div>
                 </div>
-
-              )}
-              
-              {/* Audit Confirmation Dialog */}
-              {showAuditConfirmation && (
-                <div
-                  role="dialog"
-                  aria-modal="true"
-                  className="mt-5 fixed inset-0 flex items-center justify-center z-50"
-                >
-                  <div
-                    className="bg-cream text-cream max-w-md w-full rounded-2xl border-2 border-ink border-solid p-6 shadow-hard"
-                    role="document"
-                  >
-                    <div className="flex items-center justify-between gap-2 pb-4">
-                      <p className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-ink/60">
-                        Confirm Re-audit
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => setShowAuditConfirmation(false)}
-                        className="rounded-lg border-2 border-cream/50 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wide text-cream hover:bg-cream/10"
-                        aria-label="Cancel"
-                      >
-                        Cancel
-                      </button>
-                    </div>
-                    <p className="mt-4 text-center text-cream/80">
-                      Are you sure you want to re-audit? Your 3-minute timer will
-                      reset and you will start from 3 minutes again.
-                    </p>
-                    <div className="mt-6 flex gap-3">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setShowAuditConfirmation(false);
-                          // Reset all state for fresh audit
-                          scanIdRef.current += 1;
-                          abortRef.current?.abort();
-                          abortRef.current = null;
-                          setFile(null);
-                          setSource('upload');
-                          setFileError('');
-                          setError(null);
-                          setResult(null);
-                          setScanStatus('idle');
-                          setShowAuditConfirmation(false);
-                          workspaceRef.current?.scrollIntoView({ block: 'start' });
-                        }}
-                        className="brutal-button bg-highlighter px-4 text-sm"
-                      >
-                        Yes, Audit Again
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setShowAuditConfirmation(false)}
-                        className="brutal-button bg-cream px-4 text-sm"
-                      >
-                        No
-                      </button>
-                    </div>
-                  </div>
-                </div>
               )}
 
               {result && (
@@ -1843,34 +1715,6 @@ export default function App() {
                       </h2>
                     </div>
                     <div className="flex flex-wrap gap-2.5">
-                    {/* Triage + Audit Latency + Models */}
-                    <div className="mb-3 p-3 rounded-xl border-2 border-ink border-solid bg-paper text-cream shadow-hard-sm">
-                      <p className="font-mono text-[9px] font-bold uppercase tracking-[0.08em] text-ink/60">
-                        ⚡ Call Latency Breakdown
-                      </p>
-                      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3">
-                        <div>
-                          <span className="font-mono text-[10px] text-cream/60">🔍 Triage:</span>
-                          <span className="font-mono font-bold text-crimson">{triageLatencyMs / 1000}s</span>
-                        </div>
-                        <div>
-                          <span className="font-mono text-[10px] text-cream/60">/</span>
-                        </div>
-                        <div>
-                          <span className="font-mono text-[10px] text-cream/60">📊 Audit:</span>
-                          <span className="font-mono font-bold text-highlighter">{auditLatencyMs / 1000}s</span>
-                        </div>
-                        <div>
-                          <span className="font-mono text-[10px] text-cream/60">/</span>
-                        </div>
-                        <div>
-                          <span className="font-mono text-[10px] text-cream/60">🤖 Models Used:</span>
-                          <span className="font-mono font-bold uppercase text-ink/70 sm:text-sm">
-                            🔍 Triage: {triageModel} ✅, 📊 Audit: {auditModel} ✅
-                          </span>
-                        </div>
-                      </div>
-                    </div>
                       <button
                         type="button"
                         onClick={openInspector}
