@@ -44,7 +44,7 @@ const CHOOSE_ANOTHER_CODES = new Set([
 const COPY = {
   en: {
     app: {
-      brandTag: 'fine-print auditor',
+      brandTag: 'fine-print auditor (PG Rent fine-print auditor Internship)',
       brandHome: 'Redleans home — start a new document',
       languageAria: 'Interface and report language',
       inspectorButton: 'Inspector',
