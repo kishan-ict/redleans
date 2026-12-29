@@ -1685,7 +1685,7 @@ export default function App() {
                     <div className="mt-1.5 flex items-center gap-2 text-xs text-cream/80">
                       <span className="font-mono font-bold text-ink/60">🔑 Using Key {currentKeyIndex + 1} of {totalKeys}</span>
                       {keyFailureCount > 0 && (
-                        <span className="text-crimson">⚠️ {keyFailureCount} failure(s)</span>
+                        <span className="text-crimson">🚫 Key failures: {keyFailureCount}</span>
                       )}
                       {keySwitchCount > 0 && (
                         <span className="text-highlighter">🔄 Key rotation: {keySwitchCount} time(s)</span>
