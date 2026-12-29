@@ -1,4 +1,4 @@
-# Redleans - Fine Print Auditor
+# Redleans - Fine Print Auditor v1.0
 
 **Read the fine print before you sign.**
 
